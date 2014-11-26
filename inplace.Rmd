@@ -9,6 +9,8 @@ Whether this function can modify the input numeric matrix inplace is affected by
 
 Expected behaviour is either consistent copy-on-write (like R) or consistent variable modification (like C++). However, the actual behaviour is always the same.
 
+### Initialization with scalar
+
 ```{r}
 x0 <- matrix(1, 3, 4);
 print(x0);
@@ -17,6 +19,7 @@ print(x0);
 ```
 x0 is modified in-place.
 
+### Initialization with vector created with `rep`
 
 ```{r}
 x1 <- matrix(rep(1, 12), 3, 4);
@@ -27,6 +30,8 @@ print(x1);
 x1 is modified in-place.
 
 
+## Initialization with vector created with `:`
+
 ```{r}
 x2 <- matrix(1:12, 3, 4);
 print(x2);
@@ -35,6 +40,7 @@ print(x2);
 ```
 x2 is not modified in-place.
 
+## Initialization with hard-coded vector
 
 ```{r}
 x3 <- matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12), 3, 4);
@@ -42,8 +48,9 @@ print(x3);
 clear_matrix(x3);
 print(x3);
 ```
-x3 is not modified in-place.
+x3 is modified in-place.
 
+## Initialization with `sample`
 
 ```{r}
 x4 <- matrix(sample(1:12), 3, 4);
@@ -53,6 +60,7 @@ print(x4);
 ```
 x4 is not modified in-place.
 
+# Initialization with hard-coded vector (out-of-order)
 
 ```{r}
 x5 <- matrix(c(3, 2, 1, 3, 5, 3, 2, 5, 2, 11, 10, 12), 3, 4);
@@ -62,6 +70,7 @@ print(x5);
 ```
 x5 is modified in-place.
 
+## Initialization by copy
 
 ```{r}
 x6 <- x2;
@@ -71,6 +80,7 @@ print(x6);
 ```
 x6 is not modified in-place.
 
+# Initialization by copy with subsequent modification
 
 ```{r}
 x7 <- x2;
@@ -80,7 +90,7 @@ clear_matrix(x7);
 print(x7);
 ```
 x7 is modified in-place.
-After having modified one element, x7 is now modifiable by clear_matrix.
+After having modified one element, x7 is now modifiable by `clear_matrix`.
 
 
 ```{r}
