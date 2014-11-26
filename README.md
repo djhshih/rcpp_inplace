@@ -67,7 +67,7 @@ print(x1);
 x1 is modified in-place.
 
 
-## Initialization with vector created with `:`
+### Initialization with vector created with `:`
 
 
 ```r
@@ -95,7 +95,7 @@ print(x2);
 ```
 x2 is not modified in-place.
 
-## Initialization with hard-coded vector
+### Initialization with hard-coded vector
 
 
 ```r
@@ -123,7 +123,7 @@ print(x3);
 ```
 x3 is modified in-place.
 
-## Initialization with `sample`
+### Initialization with `sample`
 
 
 ```r
@@ -133,9 +133,9 @@ print(x4);
 
 ```
 ##      [,1] [,2] [,3] [,4]
-## [1,]    2    9    8    6
-## [2,]    1    7   12    3
-## [3,]   11    4    5   10
+## [1,]    6   11    5    8
+## [2,]   12    2    3    9
+## [3,]    7    4    1   10
 ```
 
 ```r
@@ -145,13 +145,13 @@ print(x4);
 
 ```
 ##      [,1] [,2] [,3] [,4]
-## [1,]    2    9    8    6
-## [2,]    1    7   12    3
-## [3,]   11    4    5   10
+## [1,]    6   11    5    8
+## [2,]   12    2    3    9
+## [3,]    7    4    1   10
 ```
 x4 is not modified in-place.
 
-# Initialization with hard-coded vector (out-of-order)
+### Initialization with hard-coded vector (out-of-order)
 
 
 ```r
@@ -179,7 +179,7 @@ print(x5);
 ```
 x5 is modified in-place.
 
-## Initialization by copy
+### Initialization by copy
 
 
 ```r
@@ -207,7 +207,7 @@ print(x6);
 ```
 x6 is not modified in-place.
 
-# Initialization by copy with subsequent modification
+### Initialization by copy with subsequent modification
 
 
 ```r
@@ -237,6 +237,7 @@ print(x7);
 x7 is modified in-place.
 After having modified one element, x7 is now modifiable by `clear_matrix`.
 
+### Session information
 
 
 ```r
