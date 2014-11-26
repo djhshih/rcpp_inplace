@@ -8,7 +8,7 @@ A function `clear_matrix` is defined in `clear.cpp` and it sets all elemenents o
 
 Whether this function can modify the input numeric matrix inplace is affected by how the numeric matrix was instantiated and whether it has been modified.
 
-Expected behaviour is either consistent copy-on-write (like R) or consistent variable modification (like C++). However, the actual behaviour is always the same.
+Expected behaviour is either consistent copy-on-write (like R) or consistent variable modification (like C++). However, the actual behaviour is a mix of both.
 
 ### Initialization with scalar
 
@@ -133,9 +133,9 @@ print(x4);
 
 ```
 ##      [,1] [,2] [,3] [,4]
-## [1,]    6   11    5    8
-## [2,]   12    2    3    9
-## [3,]    7    4    1   10
+## [1,]   12    1    2    3
+## [2,]    6    4   11   10
+## [3,]    7    8    5    9
 ```
 
 ```r
@@ -145,9 +145,9 @@ print(x4);
 
 ```
 ##      [,1] [,2] [,3] [,4]
-## [1,]    6   11    5    8
-## [2,]   12    2    3    9
-## [3,]    7    4    1   10
+## [1,]   12    1    2    3
+## [2,]    6    4   11   10
+## [3,]    7    8    5    9
 ```
 x4 is not modified in-place.
 

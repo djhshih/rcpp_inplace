@@ -7,7 +7,7 @@ A function `clear_matrix` is defined in `clear.cpp` and it sets all elemenents o
 
 Whether this function can modify the input numeric matrix inplace is affected by how the numeric matrix was instantiated and whether it has been modified.
 
-Expected behaviour is either consistent copy-on-write (like R) or consistent variable modification (like C++). However, the actual behaviour is always the same.
+Expected behaviour is either consistent copy-on-write (like R) or consistent variable modification (like C++). However, the actual behaviour is a mix of both.
 
 ### Initialization with scalar
 
