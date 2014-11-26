@@ -16,11 +16,11 @@ If the input matrix is not numeric (i.e.) integer, a copy of the matrix will be 
 
 ```r
 x0 <- matrix(1, 3, 4);
-mode(x0);
+storage.mode(x0);
 ```
 
 ```
-## [1] "numeric"
+## [1] "double"
 ```
 
 ```r
@@ -60,11 +60,11 @@ x0 is modified in-place.
 
 ```r
 x1 <- matrix(rep(1, 12), 3, 4);
-mode(x1);
+storage.mode(x1);
 ```
 
 ```
-## [1] "numeric"
+## [1] "double"
 ```
 
 ```r
@@ -105,11 +105,11 @@ x1 is modified in-place.
 
 ```r
 x2 <- matrix(1:12, 3, 4);
-mode(x2);
+storage.mode(x2);
 ```
 
 ```
-## [1] "numeric"
+## [1] "integer"
 ```
 
 ```r
@@ -149,11 +149,11 @@ x2 is not modified in-place.
 
 ```r
 x3 <- matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12), 3, 4);
-mode(x3);
+storage.mode(x3);
 ```
 
 ```
-## [1] "numeric"
+## [1] "double"
 ```
 
 ```r
@@ -193,11 +193,11 @@ x3 is modified in-place.
 
 ```r
 x4 <- matrix(sample(1:12), 3, 4);
-mode(x4);
+storage.mode(x4);
 ```
 
 ```
-## [1] "numeric"
+## [1] "integer"
 ```
 
 ```r
@@ -214,9 +214,9 @@ print(x4);
 
 ```
 ##      [,1] [,2] [,3] [,4]
-## [1,]   12    9    4    5
-## [2,]   10    8   11    7
-## [3,]    6    1    3    2
+## [1,]    1    6    5    9
+## [2,]    7    2    4    8
+## [3,]   10   12    3   11
 ```
 
 ```r
@@ -226,9 +226,9 @@ print(x4);
 
 ```
 ##      [,1] [,2] [,3] [,4]
-## [1,]   12    9    4    5
-## [2,]   10    8   11    7
-## [3,]    6    1    3    2
+## [1,]    1    6    5    9
+## [2,]    7    2    4    8
+## [3,]   10   12    3   11
 ```
 x4 is not modified in-place.
 
@@ -237,11 +237,11 @@ x4 is not modified in-place.
 
 ```r
 x5 <- matrix(c(3, 2, 1, 3, 5, 3, 2, 5, 2, 11, 10, 12), 3, 4);
-mode(x5);
+storage.mode(x5);
 ```
 
 ```
-## [1] "numeric"
+## [1] "double"
 ```
 
 ```r
@@ -281,11 +281,11 @@ x5 is modified in-place.
 
 ```r
 x6 <- x2;
-mode(x6);
+storage.mode(x6);
 ```
 
 ```
-## [1] "numeric"
+## [1] "integer"
 ```
 
 ```r
@@ -326,11 +326,11 @@ x6 is not modified in-place.
 ```r
 x7 <- x2;
 x7[2,2] <- 3;
-mode(x7);
+storage.mode(x7);
 ```
 
 ```
-## [1] "numeric"
+## [1] "double"
 ```
 
 ```r
@@ -369,11 +369,11 @@ After having modified one element, x7 is no longer an integer matrix  and it is 
 
 ```r
 x8 <- x2;
-mode(x8);
+storage.mode(x8);
 ```
 
 ```
-## [1] "numeric"
+## [1] "integer"
 ```
 
 ```r
@@ -441,7 +441,6 @@ sessionInfo();
 ## [1] Rcpp_0.11.3         knitr_1.6           devtools_1.6.0.9000
 ## 
 ## loaded via a namespace (and not attached):
-## [1] evaluate_0.5.5 formatR_1.0    markdown_0.7.4 stringr_0.6.2 
-## [5] tools_3.1.1
+## [1] evaluate_0.5.5 formatR_1.0    stringr_0.6.2  tools_3.1.1
 ```
 
